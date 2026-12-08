@@ -208,3 +208,107 @@ add(slug="dental-google-ads.html",
     nav="dental-marketing.html",
     schema=[{"@type": "Service", "name": "Dental Google Ads", "provider": ORG, "serviceType": "Google Ads for dentists, dental PPC, dental Google Ads management", "areaServed": "AU"}, ADS_FAQ_S],
     body=dental_google_ads_body)
+
+# ================= REVIEWS (brand check) =================
+REV_FAQ, REV_FAQ_S = faq([
+ ("What is Generate Your Audience?", "Generate Your Audience (GYA) is a marketing agency based in Sydney, started in 2015 by Rowayne Kapugama and Brett Dyson. We manage marketing for more than 100 dental clinics across Australia and work with around 30 other industries. That covers SEO, Google Ads, Meta ads, websites and SmileOX, our own lead platform."),
+ ("Is Generate Your Audience a real business?", "Yes. Generate Your Audience Pty Ltd, ABN 68 620 590 481. Offices at 119 Willoughby Road, Crows Nest NSW 2065 and 215-217 Church Street, Parramatta NSW 2150. Phone 1300 889 840."),
+ ("How do I know if GYA is any good?", "Talk to a practice owner we work with, look at the sites we've built, and ask what we report on. If an agency can't show you booked patients, that tells you more than any star rating."),
+ ("Which dental practices does GYA work with?", "Clients named on our site include The Caringbah Dentists, My Dentist in Alderley, Tooth n Care in East Maitland, Horizon Dental in the Sydney CBD, New'Gen Dental Surgery in Seymour and Artarmon Dentists."),
+ ("Will GYA work with my competitor?", "Not if they're a dental practice within 7km of you. We don't take on two dental clinics that close to each other."),
+ ("Is SmileOX the same company as GYA?", "SmileOX is GYA's own lead platform. We built it, it isn't a reseller product. It replies to new enquiries, scores them and texts back missed calls for our clients."),
+])
+
+def reviews_body(R):
+    crumbs = [("Home", "index.html"), ("Success stories", "success-stories.html"), ("Reviews", "reviews.html")]
+    clients = [("The Caringbah Dentists", "Caringbah NSW", "caringbah", "Our first dental client, about seven years ago. Dr Ram's practice grew, people noticed, and the referrals started from there."),
+               ("My Dentist", "Alderley QLD", "my-dentist", ""),
+               ("Tooth n Care", "East Maitland NSW", "tooth-n-care", ""),
+               ("Horizon Dental", "Sydney CBD", "horizon", ""),
+               ("New'Gen Dental Surgery", "Seymour VIC", "newgen", ""),
+               ("Artarmon Dentists", "Artarmon NSW", "artarmon", "")]
+    rows = "".join(f'<li class="reveal"><strong><a class="link" href="{R}success-stories.html#{slug}">{esc(name)}</a></strong><div><p>{place}</p>{f"<p>{note}</p>" if note else ""}</div></li>' for name, place, slug, note in clients)
+    return f"""
+<section class="page-hero"><div class="wrap">
+  {crumbs_html(R, crumbs)}
+  <p class="eyebrow">Generate Your Audience reviews</p>
+  <h1 style="margin-top:22px">Checking us out? Good. Don't take our word for it, <span class="u">ask a practice owner</span>.</h1>
+  <p class="lead">Generate Your Audience (GYA) is a dental marketing agency in Sydney, started in 2015 by Rowayne Kapugama and Brett Dyson. We look after more than 100 dental clinics across Australia. We're not going to tell you why you should hire us. The most honest review of an agency comes from someone who pays it every month, so this page tells you who we work with and how to check us properly.</p>
+  <p class="muted" style="margin-top:14px">Generate Your Audience Pty Ltd, ABN 68 620 590 481. Offices in Crows Nest and Parramatta.</p>
+  <div class="hero-actions">{CALL}<a class="btn ghost" href="#check">How to check us</a></div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="grid g3" style="margin-bottom:clamp(40px,6vw,80px)">
+    <div class="stat reveal"><strong>100+</strong><span>dental clinics we manage</span></div>
+    <div class="stat reveal"><strong>2015</strong><span>the year we started</span></div>
+    <div class="stat reveal"><strong>7km</strong><span>minimum gap between our dental clients</span></div>
+  </div>
+  <div class="split">
+    <div class="sticky reveal"><p class="eyebrow">Who we work with</p><h2 style="margin-top:18px">Practices you can look up yourself.</h2>
+      <p style="margin-top:18px">These are clients already named on our site. Look at their websites, search for them in their suburb, see where they show up. <a class="link" href="{R}success-stories.html">Read their stories</a>.</p></div>
+    <div><ul class="list">{rows}</ul></div>
+  </div>
+</div></section>
+{testimonial_slider(R)}
+<section class="section" id="check"><div class="wrap">
+  <p class="eyebrow reveal" style="margin-bottom:18px">How to check any dental marketing agency, us included</p>
+  {steps([
+   ("1. Talk to a practice owner, not the sales person", "Ask the agency for a client you can ring. A practice owner will tell you in five minutes what a proposal won't.",
+    ["Ask them how fast enquiries get answered, whether they know what they're paying for, and whether they'd sign again."]),
+   ("2. Look at the work", "Websites, ads and map listings are all public, so you can see them without asking anyone.",
+    [f"Every site we've built is on our <a class=\"link\" href=\"{R}work.html\">work page</a>. Search for a client's main treatment in their suburb and see where they land."]),
+   ("3. Ask what they report on", "Clicks and impressions are easy to make look good. Booked patients aren't.",
+    ["We measure our work in booked patients, and we look at the numbers with every client on a call every fortnight. Not just a report in your inbox."]),
+   ("4. Ask who you'll actually deal with", "Plenty of agencies are run by people you'll meet once.",
+    [f"Rowayne sets the strategy on every account. Brett runs client success, which means the fortnightly calls actually happen. You can read about both of them on our <a class=\"link\" href=\"{R}team.html\">team page</a>."]),
+   ("5. Ask if they work with your competitor", "An agency running ads for the practice down the road is bidding against you with your own money.",
+    ["We won't take on two dental clinics within 7km of each other."]),
+   ("6. Ask where your money goes", "Your budget should be spent on finding you patients.",
+    ["We don't spend client money marketing GYA, and every ad and landing page is written to AHPRA's advertising guidelines before it goes live."]),
+  ])}
+</div></section>
+
+<section class="section dark"><div class="wrap">
+  <div class="split">
+    <div class="reveal"><p class="eyebrow">About the quotes</p><h2 style="margin-top:18px">Any quote we publish has a real name on it.</h2></div>
+    <div class="reveal">
+      <p class="lead">We only publish a quote or a number when the practice owner has signed off on it. No first names only, no anonymous five stars.</p>
+      <p style="margin-top:18px">They come from practice owners talking about our marketing, not patients talking about their dental care. AHPRA's rules stop practices using patient testimonials about clinical care in their advertising, and we hold our clients to that, so we hold ourselves to the same standard of proof. <a class="link" href="{R}dental-marketing.html">See what we do for dentists</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="grid g2">
+    <div class="card reveal"><h3>What you'll get from us</h3><ul>
+      <li>A call every fortnight to look at the numbers together</li>
+      <li>Reporting on enquiries and booked patients</li>
+      <li>SmileOX on your enquiries, so nobody waits for a reply</li>
+      <li>Ads, pages and posts written to AHPRA's rules</li>
+    </ul></div>
+    <div class="card reveal"><h3>What we won't do</h3><ul>
+      <li>Take on another dental clinic within 7km of you</li>
+      <li>Spend your budget marketing ourselves</li>
+      <li>Publish a quote or a result nobody signed off on</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="split">
+    <div class="sticky reveal"><p class="eyebrow">Straight answers</p><h2 style="margin-top:18px">What people ask about GYA.</h2></div>
+    <div class="reveal">{REV_FAQ}</div>
+  </div>
+</div></section>
+{author_section(R, "brett")}
+{cta("Still checking us out? Good.", "Call us and ask the hard questions. Twenty minutes, no pitch, and a straight answer about whether we're the right fit for your practice.", R=R)}
+"""
+
+add(slug="reviews.html",
+    title="Generate Your Audience Reviews: How to Check Us Out | GYA",
+    desc="Looking up Generate Your Audience reviews? Who we are, the dental practices we work with, what we won't do, and how to check any agency before you sign.",
+    crumbs=[("Home", "index.html"), ("Success stories", "success-stories.html"), ("Reviews", "reviews.html")],
+    nav="work.html",
+    schema=[{"@type": "WebPage", "@id": SITE + "/reviews.html", "name": "Generate Your Audience reviews", "about": {"@id": ORG_ID}}, REV_FAQ_S],
+    body=reviews_body)
