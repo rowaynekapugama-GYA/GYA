@@ -208,3 +208,105 @@ add(slug="dental-google-ads.html",
     nav="dental-marketing.html",
     schema=[{"@type": "Service", "name": "Dental Google Ads", "provider": ORG, "serviceType": "Google Ads for dentists, dental PPC, dental Google Ads management", "areaServed": "AU"}, ADS_FAQ_S],
     body=dental_google_ads_body)
+
+# ================= SMILEOX VS CRM =================
+SVC_FAQ, SVC_FAQ_S = faq([
+ ("What is SmileOX?", "SmileOX is a lead platform for dental practices, built and run by Generate Your Audience (GYA) in Sydney. It answers new enquiries in under 60 seconds, asks the qualifying questions, scores each lead hot, warm or cool, follows up for 14 days and texts back missed calls."),
+ ("Is SmileOX a CRM?", "Not in the usual sense. A CRM stores contacts and waits for someone to work through them. SmileOX keeps track of leads too, but its main job is replying, qualifying and following up without waiting for your team."),
+ ("Does SmileOX replace our practice management software?", "No. Your appointment book and patient records stay where they are. SmileOX looks after the stretch before that, from someone's first enquiry to the point where your team books them in."),
+ ("We already have a CRM. Should we get rid of it?", "Not because of us. If your team uses it and enquiries get answered quickly, keep it. If it's full of leads nobody called back, the missing part is the reply, and that's the bit SmileOX does."),
+ ("Can we use SmileOX without hiring GYA for marketing?", "Yes. It comes with every GYA marketing engagement, and it also runs on its own, on top of campaigns somebody else is managing."),
+ ("Does a person ever get involved?", "Yes. SmileOX handles the first reply and the obvious questions, then hands over to your team when a human is needed."),
+])
+
+def smileox_vs_crm_body(R):
+    crumbs = [("Home", "index.html"), ("SmileOX", "smileox.html"), ("SmileOX vs CRM", "smileox-vs-crm.html")]
+    return f"""
+<section class="page-hero"><div class="wrap">
+  {crumbs_html(R, crumbs)}
+  <p class="eyebrow">SmileOX vs CRM</p>
+  <h1 style="margin-top:22px">A CRM remembers your leads. SmileOX <span class="u">answers them</span>.</h1>
+  <p class="lead">SmileOX is the lead platform we built for dental practices. When someone enquires, it replies in under 60 seconds, asks the questions your front desk would ask, scores the lead and keeps following up for 14 days. A CRM gives you a tidy record of that person and leaves the replying to your team.</p>
+  <p class="muted" style="margin-top:14px">Built and run by Generate Your Audience in Sydney. Our own platform, not a reseller product.</p>
+  <div class="hero-actions">{CALL}<a class="btn ghost" href="#how">See the differences</a></div>
+</div></section>
+
+<section class="section tight" id="how"><div class="wrap">
+  <div class="grid g3" style="margin-bottom:clamp(40px,6vw,80px)">
+    <div class="stat reveal"><strong>&lt;60s</strong><span>first response to a new lead</span></div>
+    <div class="stat reveal"><strong>24/7</strong><span>weekends and after hours included</span></div>
+    <div class="stat reveal"><strong>14 days</strong><span>of follow-up for people not ready yet</span></div>
+  </div>
+  <p class="eyebrow reveal" style="margin-bottom:18px">One enquiry, two systems</p>
+  <p class="lead reveal" style="margin-bottom:34px">Say someone fills in your implants form at 8pm on a Friday. Here's what each one does with it.</p>
+  {steps([
+   ("1. The first reply", "A typical CRM creates a contact and maybe sends your team a notification. Then it waits for Monday.",
+    ["SmileOX replies to the patient while they've still got their phone in their hand."]),
+   ("2. The questions", "In a CRM, what you know about a lead is whatever somebody types in.",
+    ["SmileOX asks what they're after and when they'd like to come in, so your team has the answers before they pick up the phone."]),
+   ("3. Who to ring first", "Most CRMs list leads by date or by a stage somebody has to drag them into.",
+    ["SmileOX scores every lead hot, warm or cool. On Monday morning the implant enquiry who wants a consult this week is at the top, not buried under twelve others."]),
+   ("4. The ones who aren't ready", "A CRM can remind you to follow up. Someone still has to find the time to do it.",
+    ["SmileOX runs a 14-day sequence matched to the treatment they asked about. If they reply with something that needs a person, your team takes over."]),
+   ("5. Missed calls", "If nobody answers and there's no voicemail, there's often nothing to put in a CRM at all.",
+    ["SmileOX texts the caller back, so the call turns into a conversation instead of disappearing."]),
+   ("6. What the marketing brought in", "Plenty of CRMs can report on this, as long as everyone fills in every field, every time.",
+    ["SmileOX sees the lead and the booking, so you can see which channel and which treatment your booked patients came from."]),
+  ])}
+</div></section>
+
+<section class="section dark"><div class="wrap">
+  <div class="split">
+    <div class="reveal"><p class="eyebrow">Which one do you need?</p><h2 style="margin-top:18px">Straight answer: look at your last ten enquiries.</h2></div>
+    <div class="reveal">
+      <p class="lead">Write down when each one came in and when somebody first replied. If they were all answered in a few minutes, you don't have a reply problem, and you'll get less out of SmileOX.</p>
+      <p style="margin-top:18px">If some waited until the next day, or never heard back, a better place to store them won't help. That's not a dig at your front desk. They've got a patient at the counter and a phone ringing. It's a job for something that isn't also doing three other things.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="split">
+    <div class="reveal"><p class="eyebrow">Where it fits</p><h2 style="margin-top:18px">Between your marketing and your appointment book.</h2></div>
+    <div class="reveal">
+      <p class="lead">Your practice management software looks after patients. SmileOX looks after people who aren't patients yet.</p>
+      <p style="margin-top:18px">Website forms, Google Ads calls, Meta lead forms, Instagram messages and emails all land in one place and get the same quick reply. We built it because our own campaigns were bringing in leads faster than front desks could answer them. <a class="link" href="{R}smileox.html">See the SmileOX board and how it works</a>.</p>
+      <p style="margin-top:18px">If you're paying for clicks, this is the part that decides whether they were worth it. <a class="link" href="{R}dental-google-ads.html">How we run Google Ads for dentists</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="grid g2">
+    <div class="card reveal"><h3>A CRM on its own is fine if</h3><ul>
+      <li>Someone on your team owns enquiries and has time for them</li>
+      <li>Nights and weekends are already covered</li>
+      <li>People who don't book straight away still get followed up</li>
+      <li>Your main problem is messy records, not slow replies</li>
+    </ul></div>
+    <div class="card reveal"><h3>SmileOX makes sense if</h3><ul>
+      <li>Enquiries arrive when nobody's at the desk</li>
+      <li>You're paying for ads and can't say what happened to the leads</li>
+      <li>Missed calls don't get a call back</li>
+      <li>Your team wants one ranked list instead of five inboxes</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="split">
+    <div class="sticky reveal"><p class="eyebrow">Straight answers</p><h2 style="margin-top:18px">Questions practices ask about SmileOX and CRMs.</h2></div>
+    <div class="reveal">{SVC_FAQ}</div>
+  </div>
+</div></section>
+{author_section(R)}
+{cta("Not sure which one you need?", "Call us and tell us how enquiries get answered now. Twenty minutes, no pitch. If what you've got is working, we'll tell you to keep it.", R=R)}
+"""
+
+add(slug="smileox-vs-crm.html",
+    title="SmileOX vs CRM: What's the Difference for Dentists? | GYA",
+    desc="What is SmileOX, and how is it different from a CRM? A CRM stores your dental leads. SmileOX replies in under 60 seconds, scores them and follows up.",
+    crumbs=[("Home", "index.html"), ("SmileOX", "smileox.html"), ("SmileOX vs CRM", "smileox-vs-crm.html")],
+    nav="smileox.html",
+    schema=[{"@type": "SoftwareApplication", "name": "SmileOX", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "creator": ORG, "description": "Lead platform for dental practices, built by Generate Your Audience. Replies to new enquiries, scores them, follows up and texts back missed calls."}, SVC_FAQ_S],
+    body=smileox_vs_crm_body)
