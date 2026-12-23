@@ -19,6 +19,10 @@ Start: week of 19 October 2026. Each line shows `[ ]` until the item is live, th
 | 11 | [ ] Dental marketing Melbourne (real Victorian clients only) | [ ] SmileOX data post: reply speed and booking rates | [ ] How to choose a dental marketing agency |
 | 12 | [ ] Dental marketing Brisbane (real Queensland clients only) | [ ] Unaccepted treatment plans: the cheapest bookings you'll get | [ ] What 7km exclusivity means for your practice |
 
+## Extra posts (queue ran out)
+
+- [x] How to get more dental patients (Thursday 24 December 2026, from keyword-map.md), PR 37
+
 ## Rules for every item
 
 - Read facts.md and keyword-map.md first. No fact goes in that isn't in facts.md.
