@@ -21,7 +21,7 @@ Start: week of 19 October 2026. Each line shows `[ ]` until the item is live, th
 
 ## Extra posts (queue ran out)
 
-- [x] Dental marketing ideas that actually bring in patients (Thursday 31 December 2026, from keyword-map.md), PR TBD
+- [x] Dental marketing ideas that actually bring in patients (Thursday 31 December 2026, from keyword-map.md), PR 39
 
 ## Rules for every item
 
